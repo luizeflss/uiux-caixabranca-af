@@ -1,0 +1,35 @@
+=== Testes de ProcessadorPedidos — versão: original ===
+Java 21.0.13.1 · Linux · 2026-11-26T21:26:45
+
+ID    MÉTODO             CAMINHO          SITUAÇÃO ESPERADO  →  OBSERVADO
+------------------------------------------------------------------------------------------------------------------------
+CT01  calcularAcrescimo  A1               PASSOU   0.0  →  retornou 0.0
+CT02  calcularAcrescimo  A2               PASSOU   8.0 (8%)  →  retornou 8.0
+CT03  calcularAcrescimo  A3               PASSOU   3.0 (3%)  →  retornou 3.0
+CT04  calcularAcrescimo  A2 (limite)      PASSOU   8.0 (2 é o menor parcelamento)  →  retornou 8.0
+CT05  calcularAcrescimo  A4               FALHOU   IllegalArgumentException  →  retornou 0.0 (entrada inválida aceita)
+CT06  calcularAcrescimo  A4               FALHOU   8.0 (crédito em minúsculas)  →  retornou 0.0
+CT07  calcularAcrescimo  nó 2 (exceção)   FALHOU   IllegalArgumentException  →  NullPointerException não documentada
+CT08  calcularAcrescimo  A3               FALHOU   IllegalArgumentException  →  retornou 3.0 (entrada inválida aceita)
+CT09  calcularAcrescimo  A3               FALHOU   IllegalArgumentException  →  retornou -3.0 (entrada inválida aceita)
+CT10  processar          P2 + A1          PASSOU   aprovado, total 80.0  →  aprovado=true, total=80.0
+CT11  processar          P1 + A1          FALHOU   rejeitado (pedido sem itens)  →  aprovado=true, total=0.0
+CT12  processar          P3 + A1          FALHOU   rejeitado (preço negativo)  →  aprovado=true, total=50.0
+CT13  processar          P4 + A1          PASSOU   aprovado, total 108.0 (120 - 10%)  →  aprovado=true, total=108.0
+CT14  processar          P2 (limite VIP)  PASSOU   aprovado, total 100.0 (sem desconto)  →  aprovado=true, total=100.0
+CT15  processar          P2 (vip=false)   PASSOU   aprovado, total 150.0 (sem desconto)  →  aprovado=true, total=150.0
+CT16  processar          P4 + A2          PASSOU   aprovado, total 116.64 (108 + 8%)  →  aprovado=true, total=116.64
+CT17  processar          P2 + A3          PASSOU   aprovado, total 51.5 (50 + 3%)  →  aprovado=true, total=51.5
+CT18  processar          P6               PASSOU   rejeitado  →  aprovado=false, total=0.0
+CT19  processar          P6               FALHOU   rejeitado; total segue 80.0  →  aprovado=true, total=80.0
+CT20  processar          P7               FALHOU   rejeitado; total segue 80.0  →  aprovado=true, total=80.0
+CT21  processar          P2 + A4          FALHOU   rejeitado (forma inválida)  →  aprovado=true, total=100.0
+CT22  processar          P3 + A1          FALHOU   rejeitado (preço NaN)  →  aprovado=true, total=50.0
+CT23  processar          P2 + A1          FALHOU   rejeitado (preço infinito)  →  aprovado=true, total=Infinity
+CT24  processar          P2 + A1          FALHOU   aprovado, total exatamente 0.3  →  aprovado=true, total=0.30000000000000004
+CT25  processar          P2 + A3          FALHOU   rejeitado (parcelas < 1)  →  aprovado=true, total=103.0
+CT26  processar          P2 + A1          FALHOU   rejeitado (PIX parcelado)  →  aprovado=true, total=100.0
+CT27  processar          P3 + A1          FALHOU   rejeitado (único preço negativo)  →  aprovado=true, total=0.0
+------------------------------------------------------------------------------------------------------------------------
+Total: 27 · passou: 11 · falhou: 16
+Código de saída (original): 1

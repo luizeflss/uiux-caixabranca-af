@@ -1,0 +1,44 @@
+// Grafo de fluxo de controle — processar (código ORIGINAL)
+// N = 13 nós · E = 18 arestas (16 normais + 2 excepcionais) · P = 1 · V(G) = 18 - 13 + 2 = 7
+digraph processar {
+  graph [fontname="Helvetica", labelloc=t, fontsize=16, nodesep=0.5, ranksep=0.42, bgcolor="white",
+         label="processar(precos, pagamento, vip, parcelas)\nN = 13 · E = 18 (16 normais + 2 excepcionais) · V(G) = 7"];
+  node  [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled", fillcolor="#EAF1FB", color="#1F3864"];
+  edge  [fontname="Helvetica", fontsize=10, color="#1F3864", fontcolor="#1F3864"];
+
+  n1  [label="1 · ENTRADA\nL26: double subtotal = 0", fillcolor="#E2F0D9"];
+  n2  [label="2 · L27–28: try { int i = 0"];
+  n3  [label="3 · L28: i < precos.length", shape=diamond, fillcolor="#FFF2CC"];
+  n4  [label="4 · L29: if (precos[i] >= 0)", shape=diamond, fillcolor="#FFF2CC"];
+  n5  [label="5 · L30: subtotal += precos[i]"];
+  n6  [label="6 · L28: i++"];
+  n7  [label="7 · L33: if (vip && subtotal > 100)", shape=diamond, fillcolor="#FFF2CC"];
+  n8  [label="8 · L34: subtotal = subtotal * 0.90"];
+  n9  [label="9 · L36: total = subtotal +\ncalcularAcrescimo(pagamento, subtotal, parcelas)", fillcolor="#DDEBF7", penwidth=2];
+  n10 [label="10 · L37: if (total >= 0)", shape=diamond, fillcolor="#FFF2CC"];
+  n11 [label="11 · L38–39: ultimoTotal = total;\naprovado = true"];
+  n12 [label="12 · L41–43: catch (RuntimeException e)\n{ /* vazio */ }", fillcolor="#FBE5D6", color="#C00000", fontcolor="#C00000"];
+  n13 [label="13 · SAÍDA\nL44: return aprovado", fillcolor="#E2F0D9"];
+
+  n1  -> n2  [label=" e1"];
+  n2  -> n3  [label=" e2"];
+  n3  -> n4  [label=" e3: V"];
+  n3  -> n7  [label=" e4: F (fim do laço)"];
+  n4  -> n5  [label=" e5: V"];
+  n4  -> n6  [label=" e6: F"];
+  n5  -> n6  [label=" e7"];
+  n6  -> n3  [label=" e8 (volta)", constraint=false];
+  n6  -> n7  [style=invis, weight=5];  // apenas layout: não é aresta do grafo
+  n7  -> n8  [label=" e9: V"];
+  n7  -> n9  [label=" e10: F"];
+  n8  -> n9  [label=" e11"];
+  n9  -> n10 [label=" e12"];
+  n10 -> n11 [label=" e13: V"];
+  n10 -> n13 [label=" e14: F (inalcançável)", style=dashed];
+  n11 -> n13 [label=" e15"];
+  n12 -> n13 [label=" e16"];
+
+  // Arestas excepcionais (modeladas)
+  n3  -> n12 [label=" x1: NullPointerException\n(precos == null)", color="#C00000", fontcolor="#C00000", style=bold];
+  n9  -> n12 [label=" x2: NullPointerException\n(pagamento == null, propagada\nde calcularAcrescimo)", color="#C00000", fontcolor="#C00000", style=bold];
+}
